@@ -453,7 +453,7 @@ Ext.define('Traccar.view.map.MapMarkerController', {
         if (this.reportMarkers) {
             markersSource = this.getView().getMarkersSource();
             for (key in this.reportMarkers) {
-                if (this.reportMarkers.hasOwnProperty(key)) {
+                if (Object.prototype.hasOwnProperty.call(this.reportMarkers, key)) {
                     markersSource.removeFeature(this.reportMarkers[key]);
                 }
             }

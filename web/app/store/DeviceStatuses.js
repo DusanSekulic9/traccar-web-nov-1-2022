@@ -35,5 +35,5 @@ Ext.define('Traccar.store.DeviceStatuses', {
         id: 'redovno',
         name: Strings.deviceStatusRedovno,
         color: 'view-color-blue'
-         }]
+    }]
 });

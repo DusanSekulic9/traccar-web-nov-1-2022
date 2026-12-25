@@ -80,21 +80,8 @@ Ext.define('Traccar.view.StateController', {
         }).show();
     },
 
-    onDevicesReportClick: async function () {
-        // console.log("test")
-        // try {
-        //     const response = await fetch(`/api/reports/devices`, {
-        //         headers: {},
-        //     });
-        //     if (response.ok) {
-        //         setItems(await response.json());
-        //     } else {
-        //         throw Error(await response.text());
-        //     }
-        // } finally {
-        //     console.log("finished");
-        // }
-        window.location.assign(`/api/reports/devices`);
+    onDevicesReportClick: function () {
+        window.location.assign('/api/reports/devices');
     },
 
     keys: (function () {
@@ -143,7 +130,7 @@ Ext.define('Traccar.view.StateController', {
         store.removeAll();
 
         for (key in this.position.data) {
-            if (this.position.data.hasOwnProperty(key) && this.keys[key] !== undefined) {
+            if (Object.prototype.hasOwnProperty.call(this.position.data, key) && this.keys[key] !== undefined) {
                 store.add(Ext.create('Traccar.model.Attribute', {
                     priority: this.keys[key].priority,
                     name: this.keys[key].name,
@@ -156,7 +143,7 @@ Ext.define('Traccar.view.StateController', {
         attributes = this.position.get('attributes');
         if (attributes instanceof Object) {
             for (key in attributes) {
-                if (attributes.hasOwnProperty(key) && !this.hideAttributes[key]) {
+                if (Object.prototype.hasOwnProperty.call(attributes, key) && !this.hideAttributes[key]) {
                     this.lookupAttribute = key;
                     name = Ext.getStore('PositionAttributes').getAttributeName(key, true);
                     if (this.position.get('attribute.' + key) !== undefined) {

@@ -22,7 +22,7 @@ Ext.define('Traccar.store.Languages', {
     data: (function () {
         var code, data = [];
         for (code in Locale.languages) {
-            if (Locale.languages.hasOwnProperty(code)) {
+            if (Object.prototype.hasOwnProperty.call(Locale.languages, code)) {
                 data.push({
                     code: code,
                     name: Locale.languages[code].name

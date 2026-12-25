@@ -1,0 +1,2 @@
+/web/**/*.js text eol=lf
+/tools/*.sh text eol=lf

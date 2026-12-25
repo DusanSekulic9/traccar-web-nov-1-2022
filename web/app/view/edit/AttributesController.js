@@ -36,7 +36,7 @@ Ext.define('Traccar.view.edit.AttributesController', {
         }
         attributes = this.getView().record.get('attributes');
         for (propertyName in attributes) {
-            if (attributes.hasOwnProperty(propertyName)) {
+            if (Object.prototype.hasOwnProperty.call(attributes, propertyName)) {
                 store.add(Ext.create('Traccar.model.Attribute', {
                     priority: i++,
                     name: propertyName,

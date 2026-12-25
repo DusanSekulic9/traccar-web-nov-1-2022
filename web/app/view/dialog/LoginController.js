@@ -24,8 +24,8 @@ Ext.define('Traccar.view.dialog.LoginController', {
     ],
 
     init: function () {
-        this.lookupReference('resetButton').setHidden(true); //!Traccar.app.getServer().get('emailEnabled')
-        this.lookupReference('registerButton').setDisabled(true); //!Traccar.app.getServer().get('registration')
+        this.lookupReference('resetButton').setHidden(true);
+        this.lookupReference('registerButton').setDisabled(true);
     },
 
     login: function () {

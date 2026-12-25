@@ -49,7 +49,7 @@ Ext.define('Traccar.view.dialog.Login', {
                 display: 'block',
                 margin: '10px auto 25px'
             }
-        },{
+        }, {
             xtype: 'textfield',
             name: 'email',
             reference: 'userField',
