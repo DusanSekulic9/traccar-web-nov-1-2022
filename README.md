@@ -10,7 +10,11 @@ New web app for Traccar. It uses modern technologies like React, Material UI etc
 
 ## Legacy web app
 
-Old web app for Traccar. It uses Sencha Ext JS framework. For more information on how to build it please check [the legacy app documentation](https://www.traccar.org/build-extjs/).
+The legacy app in `web/` uses Ext JS Classic 7.0.0 GPL. Use Node 24, JDK 17 and Sencha Cmd 8.1.0 on PATH.
+
+Run `npm ci` from the repository root. The postinstall script fetches the [Sencha GPL archive](https://cdn.sencha.com/ext/gpl/ext-7.0.0-gpl.zip), verifies its SHA-256 and prepares the local files under `web/lib`. For an offline copy, set `EXTJS_GPL_ZIP` to the full path of the original ZIP before installation. The same checksum is required.
+
+Run `npm run lint`, `npm test` and `npm run build` to validate the map libraries and generate `web/app.min.js`. Serve `web/` through the Traccar backend. Use `debug.html` during development and `release.html` for the compiled app.
 
 ## Team
 
