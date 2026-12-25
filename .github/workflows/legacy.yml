@@ -3,14 +3,7 @@ name: Legacy App Lint
 on:
   workflow_dispatch:
   push:
-    branches:
-      - master
-    paths:
-      - web/**
-      - tools/*.cjs
-      - package*.json
-      - eslint.config.mjs
-      - .github/workflows/legacy.yml
+    branches: ['**']
   pull_request:
     branches:
       - master
@@ -20,6 +13,9 @@ on:
       - package*.json
       - eslint.config.mjs
       - .github/workflows/legacy.yml
+
+permissions:
+  contents: read
 
 jobs:
   build:
