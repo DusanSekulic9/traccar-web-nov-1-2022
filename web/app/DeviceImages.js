@@ -86,7 +86,7 @@ Ext.define('Traccar.DeviceImages', {
         height = parseFloat(svg.documentElement.getAttribute('height'));
 
         image = new ol.style.Icon({
-            imgSize: [width, height],
+            size: [width, height],
             src: this.formatSrc(svg)
         });
         image.fill = color;

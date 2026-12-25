@@ -2,10 +2,9 @@
     "name": "traccar-web",
     "dependencies": {
         "extjs-gpl": "^6.2.0",
-        "ol": "^6.12.0",
-        "ol-layerswitcher": "^3.8.3",
-        "openlayers-dist": "^6.12.0",
-        "proj4": "^2.7.5"
+        "ol": "10.11.0",
+        "ol-layerswitcher": "4.1.2",
+        "proj4": "2.23.0"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
@@ -15,6 +14,7 @@
     "scripts": {
         "postinstall": "node tools/prepare-web.cjs",
         "build": "sencha compile --classpath=web/app.js,web/app,node_modules/extjs-gpl/packages/core/src,node_modules/extjs-gpl/packages/core/overrides,node_modules/extjs-gpl/classic/classic/src,node_modules/extjs-gpl/classic/classic/overrides exclude -all and include -recursive -file web/app.js and exclude -namespace=Ext and concatenate -closure web/app.min.js",
-        "lint": "eslint web"
+        "lint": "eslint web",
+        "test": "node tools/test-map.cjs"
     }
 }

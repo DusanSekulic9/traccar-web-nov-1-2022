@@ -6,11 +6,17 @@ on:
       - master
     paths:
       - web/**
+      - tools/*.cjs
+      - package*.json
+      - eslint.config.js
   pull_request:
     branches:
       - master
     paths:
       - web/**
+      - tools/*.cjs
+      - package*.json
+      - eslint.config.js
 
 jobs:
   build:
@@ -18,10 +24,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
-    - uses: actions/setup-node@v3
+    - uses: actions/checkout@v6
+    - uses: actions/setup-node@v6
       with:
+        node-version: 24
         cache: npm
         cache-dependency-path: package-lock.json
-    - run: npm ci --ignore-scripts
+    - run: npm ci
     - run: npm run lint
+    - run: npm test

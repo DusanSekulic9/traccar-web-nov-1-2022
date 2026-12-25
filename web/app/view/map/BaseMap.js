@@ -125,7 +125,7 @@ Ext.define('Traccar.view.map.BaseMap', {
                     return !layer.get('name');
                 }
             });
-            if (features) {
+            if (features.length) {
                 for (i = 0; i < features.length; i++) {
                     self.fireEvent('selectfeature', features[i]);
                 }

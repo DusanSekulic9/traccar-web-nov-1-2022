@@ -13,7 +13,7 @@ function copy(source, target) {
   fs.cpSync(path.join('node_modules', source), destination, { recursive: true });
 }
 for (const ext of ['css', 'js']) {
-  copy('openlayers-dist/ol.' + ext, 'ol/ol.' + ext);
+  copy(ext === 'js' ? 'ol/dist/ol.js' : 'ol/ol.css', 'ol/ol.' + ext);
   copy('ol-layerswitcher/dist/ol-layerswitcher.' + ext, 'ol-layerswitcher/ol-layerswitcher.' + ext);
 }
 copy('proj4/dist/proj4.js', 'proj4/proj4.js');
