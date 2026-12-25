@@ -1,4 +1,4 @@
-name: Legacy App Lint
+name: Legacy App CI
 
 on:
   workflow_dispatch:
@@ -9,7 +9,8 @@ on:
       - master
     paths:
       - web/**
-      - tools/*.cjs
+      - tools/**
+      - .github/actions/legacy/**
       - package*.json
       - eslint.config.mjs
       - .github/workflows/legacy.yml
@@ -22,13 +23,22 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    timeout-minutes: 20
     steps:
-    - uses: actions/checkout@v6
-    - uses: actions/setup-node@v6
-      with:
-        node-version: 24
-        cache: npm
-        cache-dependency-path: package-lock.json
-    - run: npm ci
-    - run: npm run lint
-    - run: npm test
+      - uses: actions/checkout@v6
+        with:
+          repository: DusanSekulic9/traccar-fork-nov-1-2022
+          ref: master
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: traccar-web
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: zulu
+          java-version: 17
+          cache: gradle
+      - name: Assemble server for integration tests
+        run: ./gradlew assemble --no-daemon
+      - uses: ./traccar-web/.github/actions/legacy

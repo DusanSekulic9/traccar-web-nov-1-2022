@@ -1,0 +1,37 @@
+name: Legacy web build and integration
+description: Build the Ext JS client and test it against the assembled Traccar server
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v6
+      with:
+        node-version: 24
+        cache: npm
+        cache-dependency-path: traccar-web/package-lock.json
+    - name: Install and audit frontend dependencies
+      shell: bash
+      working-directory: traccar-web
+      run: |
+        npm ci
+        npm audit --audit-level=low
+    - name: Check source, maps and assets
+      shell: bash
+      working-directory: traccar-web
+      run: |
+        npm run lint
+        npm test
+    - name: Compile the production Ext JS app
+      shell: bash
+      working-directory: traccar-web
+      run: |
+        npm install --global @sencha/cmd@8.1.0
+        npm run build
+        test -s web/app.min.js
+        node --check web/app.min.js
+    - name: Install Chromium
+      shell: bash
+      working-directory: traccar-web
+      run: ./node_modules/.bin/playwright install --with-deps chromium --only-shell
+    - name: Check API, WebSocket, GPS, Excel and browser login
+      shell: pwsh
+      run: ./traccar-web/tools/ci/integration.ps1
